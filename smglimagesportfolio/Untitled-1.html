@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setrowidjojo Micha Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Montserrat', sans-serif; background: #fff; color:#333; }
+
+  /* Header & Navigation */
+  header {
+  height: 80px; /* fixed header height */
+  display: flex;
+  align-items: center; /* vertically center content */
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 0 50px; /* horizontal padding */
+}
+
+  nav { display:flex; justify-content: space-between; align-items: center; padding: 20px 50px; }
+  nav h1 { font-size:1.8em; font-weight:700; color:#1a73e8; }
+  nav ul { display:flex; list-style:none; gap:30px; }
+  nav ul li a { color:#333; font-weight:600; transition:0.3s; }
+  nav ul li a:hover { color:#1a73e8; }
+
+  /* Hero Section */
+  .hero {
+    height:100vh;
+    background: url('https://via.placeholder.com/1200x800?text=Featured+Photo') center/cover no-repeat;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; color:#fff; position:relative;
+  }
+  .hero::after {
+    content:""; position:absolute; top:0; left:0; width:100%; height:100%;
+    background:rgba(0,0,0,0.4);
+  }
+  .hero-content { position:relative; z-index:1; }
+  .hero h1 { font-size:4em; margin-bottom:20px; }
+  .hero p { font-size:1.5em; max-width:700px; margin:0 auto; }
+
+  /* Sections */
+  section { max-width:1100px; margin:100px auto; padding:0 30px; }
+  h2 { font-size:2.5em; margin-bottom:30px; border-bottom:4px solid #1a73e8; display:inline-block; padding-bottom:5px; }
+
+  /* About */
+  .about p { font-size:1.2em; line-height:1.8; }
+
+  /* Skills */
+  .skills ul { display:flex; flex-wrap:wrap; list-style:none; gap:15px; }
+  .skills li {
+    background: linear-gradient(135deg,#1a73e8,#42a5f5);
+    color:#fff; padding:12px 25px; border-radius:30px; font-weight:600;
+    transition:0.3s; cursor:pointer;
+  }
+  .skills li:hover { transform: scale(1.1); }
+
+  /* Gallery */
+  .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px; }
+  .gallery figure {
+    position:relative; overflow:hidden; border-radius:15px; cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2); transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .gallery figure:hover { transform: scale(1.05); box-shadow:0 15px 35px rgba(0,0,0,0.3); }
+  .gallery img { width:100%; display:block; }
+  .gallery figcaption {
+    position:absolute; bottom:0; left:0; width:100%; padding:15px;
+    background:rgba(0,0,0,0.6); color:#fff; font-weight:500;
+    opacity:0; text-align:center; transition:0.4s;
+  }
+  .gallery figure:hover figcaption { opacity:1; }
+
+  /* Contact */
+  .contact p { font-size:1.2em; margin-bottom:10px; }
+  .contact a.button {
+    display:inline-block; padding:12px 25px; border-radius:30px;
+    background: linear-gradient(135deg,#1a73e8,#42a5f5); color:#fff; font-weight:600;
+    transition:0.3s;
+  }
+  .contact a.button:hover { transform: scale(1.05); }
+
+  /* Footer */
+  footer { text-align:center; padding:30px; background:#f5f5f5; color:#777; font-size:0.9em; }
+
+  /* Scroll Animations */
+  .fade-in { opacity:0; transform: translateY(30px); transition: all 0.8s ease-out; }
+  .fade-in.visible { opacity:1; transform: translateY(0); }
+
+#lightbox {
+  position: fixed;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.9);
+  display:flex; justify-content:center; align-items:center;
+  z-index:2000;
+}
+#lightbox img {
+  max-width:90%;
+  max-height:90%;
+  border-radius:10px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+#close {
+  position:absolute;
+  top:20px; right:30px;
+  font-size:50px; color:#fff;
+  cursor:pointer;
+  font-weight:bold;
+  transition: 0.3s;
+}
+#close:hover { color:#ddd; }
+
+#logo {
+  height: 300px;       /* logo height */
+  width: 300px;        /* optional square */
+  border-radius: 50%; /* round image */
+  object-fit: cover;
+  transition: transform 0.3s;
+  margin-left: -10px; /* move logo slightly to the left */
+}
+#logo:hover {
+  transform: scale(1.1);
+}
+
+
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#hero">
+    <img src="c:\Users\micha\Downloads\Micha_s__10_-removebg-preview.png" alt="Logo" id="logo">
+  </a>
+    <ul>
+  <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#posters">Posters</a></li>
+    <li><a href="#contact">Contact</a></li>
+</ul>
+
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Setrowidjojo Micha</h1>
+    <p>16-year-old Highschool VWO Student & Badminton Athlete | Focused on High-Speed Photography</p>
+  </div>
+</section>
+
+<section id="about" class="about fade-in">
+  <h2>About Me</h2>
+  <p>I'm a student in Suriname, passionate about high-speed photography and capturing moments with precision and creativity. I play badminton competitively, balancing sports and studies. My focus is on capturing the fastest moments in sports and life. 
+  </p>
+
+  <h>My gear:</h>
+  <p> Camera: NIKON D5100 </p>
+  <p> Lenses: 35mm f1.8 | 90mm f2.8 | 28-75mm f2.8</p>
+</section>
+
+<section id="skills" class="skills fade-in">
+  <h2>Skills & Focus</h2>
+  <ul>
+    <li>High-Speed Photography</li>
+    <li>Sports Photography</li>
+    <li>Photo Editing</li>
+    <li>Action Shots</li>
+  </ul>
+</section>
+
+<section id="gallery" class="gallery-section fade-in">
+  <h2>Photo Gallery</h2>
+  <div class="gallery">
+    <figure
+      class="gallery-item photos">
+  <img src="f:\badm25\lili bendter-2.JPG" alt="Photo 1">
+  <figcaption>Photo 1</figcaption>
+    </figure>
+    <figure
+      class="gallery-item photos">
+  <img src="f:\badm25\zane lilian bendter 2025-5.JPG" alt="Photo 2">
+  <figcaption>Photo 1</figcaption>
+    </figure>
+    <figure
+      class="gallery-item photos">
+  <img src="c:\Users\micha\Pictures\badminton25\isaiah 28-4-2025-10.JPG" alt="Photo 3">
+  <figcaption>Photo 1</figcaption>
+    </figure>
+    <figure
+      class="gallery-item photos">
+  <img src="c:\Users\micha\Documents\MEGA downloads\tony 18-5-2025-31.jpg" alt="Photo 4">
+  <figcaption>Photo 1</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="posters" class="gallery-section fade-in">
+  <h2>Posters</h2>
+  <div class="gallery">
+    <figure
+      class="gallery-item posters">
+  <img src="f:\covers\zane poster 2@3x.png" alt="Poster 1">
+      <figcaption>Poster 1</figcaption>
+    </figure>
+    <figure
+      class="gallery-item posters">
+  <img src="c:\Users\micha\Pictures\caribo isnta tiktok micha\Lionahr Kenzo cover.png" alt="Poster 2">
+      <figcaption>Poster 2</figcaption>
+    </figure>
+    <figure
+      class="gallery-item posters">
+  <img src="f:\covers\HULK RAYAN KADOSOE COVER.png" alt="Poster 3">
+      <figcaption>Poster 3</figcaption>
+    </figure>
+    <figure
+      class="gallery-item posters">
+  <img src="c:\Users\micha\Pictures\caribo isnta tiktok micha\mid autumn basket.png" alt="Poster 4">
+      <figcaption>Poster 4</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<section id="contact" class="contact fade-in">
+  <h2>Contact & Social</h2>
+  <p>More on Instagram:</p>
+  <a class="button" href="https://instagram.com/smgl_images" target="_blank">@smgl_images</a>
+
+  <p style="margin-top:20px;">WhatsApp:</p>
+  <a class="button" href="https://wa.me/5978731023" target="_blank">+597 8731023</a> 
+
+</section>
+
+<footer>
+  &copy; 2025 Setrowidjojo Micha
+</footer>
+
+<script>
+  // Scroll Animation
+  const faders = document.querySelectorAll('.fade-in');
+  const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
+  const appearOnScroll = new IntersectionObserver(function(entries, observer){
+    entries.forEach(entry => {
+      if(!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    });
+  }, appearOptions);
+
+  faders.forEach(fader => appearOnScroll.observe(fader));
+
+  
+  
+</script>
+
+<!-- Lightbox overlay -->
+<div id="lightbox" style="display:none;">
+  <span id="close">&times;</span>
+  <img id="lightbox-img" src="" alt="Expanded Image">
+</div>
+
+<script>
+  // Lightbox functionality
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const closeBtn = document.getElementById('close');
+  
+  // Select all images in gallery & posters
+  const galleryImages = document.querySelectorAll('.gallery img');
+  
+  galleryImages.forEach(img => {
+    img.addEventListener('click', () => {
+      lightbox.style.display = 'flex';
+      lightboxImg.src = img.src;
+    });
+  });
+  
+  closeBtn.addEventListener('click', () => {
+    lightbox.style.display = 'none';
+    lightboxImg.src = '';
+  });
+
+  // Close when clicking outside the image
+  lightbox.addEventListener('click', (e) => {
+    if(e.target === lightbox) {
+      lightbox.style.display = 'none';
+      lightboxImg.src = '';
+    }
+  });
+
+// Skills filter functionality
+const skillButtons = document.querySelectorAll('.skill-btn');
+const galleryItems = document.querySelectorAll('.gallery-item');
+
+skillButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const filter = btn.dataset.filter;
+
+    galleryItems.forEach(item => {
+      if (filter === 'all' || item.classList.contains(filter)) {
+        item.style.display = 'block';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  });
+});
+
+
+</script>
+
+
+</body>
+</html>
